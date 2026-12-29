@@ -5,30 +5,21 @@ promoter windows and writes one record per promoter: the operator label, resampl
 resampling box, the half-height domain, boundary s.d., construct length, risk label and an
 `anchor_ok` flag.
 
-This repository hosts the v0.2.1 paper release; the five archives are attached to the
-[v0.2.1 release](https://github.com/1230lzy/summit-unc/releases/tag/v0.2.1).
+This repository hosts the operator and the desktop software (v0.2.1):
 
-## Release assets (v0.2.1)
+| Component | Where | What it is |
+|---|---|---|
+| `summit-unc` (CLI + MCP server) | `01_summit-operator-mcp.zip` in the repo root; also attached to the [v0.2.1 release](https://github.com/1230lzy/summit-unc/releases/tag/v0.2.1) | measurement operator: `summit-unc predict`, `run`, `sweep`; stdio MCP server; tests |
+| SummitDesigner V0.66 (desktop workbench) | `04_summit-designer.zip` attached to the [v0.2.1 release](https://github.com/1230lzy/summit-unc/releases/tag/v0.2.1) | Windows viewer/designer around the same kernel: coverage curve, domain, summit, construct map, record table, export |
 
-| Asset | What it is |
-|---|---|
-| `01_summit-operator-mcp.zip` | `summit-unc` CLI and stdio MCP server (v0.2.1) |
-| `02_supplementary.zip` | Additional file 1 (Figures S1-S3, Tables S1-S10) + verification tables |
-| `03_reproduction.zip` | Reproduction package: code, frozen arrays, analysis outputs |
-| `04_summit-designer.zip` | SummitDesigner V0.66 desktop workbench (Windows) |
-| `05_paper.zip` | Manuscript (EN/ZH, md + docx), figures, tables |
-
-The three small archives are also committed in this repository root.
-
-## Quick start
+## Quick start (operator)
 
 ```bash
-# CLI
-pip install -r requirements.txt        # numpy, pandas (inside 01_summit-operator-mcp)
-python -m summit_unc.cli --help
-
-# MCP server (stdio)
-python mcp_server.py
+# unzip 01_summit-operator-mcp.zip
+pip install -r requirements.txt
+python test_label_grid.py       # label-coordinate tests
+python smoke_test.py            # end-to-end smoke test
+python mcp_server.py            # stdio MCP server
 ```
 
 The operator derives the window offset from the bin grid, `(width - 1) / 2`: on the default
@@ -49,22 +40,6 @@ The operator derives the window offset from the bin grid, `(width - 1) / 2`: on 
 For minus-strand windows, `box95_*`, the half-height domain and `boundary_sd_*` are reported in the
 gene-oriented frame (mirrored), matching `label_bp` (fixed in 0.2.1).
 
-## Key results at a glance
-
-- Resampling intervals are repeatability intervals: on the held-out chromosome they cover 53.2 % of
-  observed plateau centres (nominal 95 %); chromosome-held-out calibration needs 130-132.5 bp.
-- Against human FANTOM5 CAGE TSS (K562/HepG2/MCF-7/NA12878): a single-library summit is a median
-  ~100 bp away; a 4-cell-line mean is ~58.5 bp, and ~53.4 bp after chromosome-held-out bias
-  correction. The nominal 95 % resampling interval covers only 27.7-38.8 % of CAGE TSS.
-- The half-height domain is search-window bound: 81.3 % of domains touch the edge at +/-150 bp.
-- A sub-pixel (parabolic) estimator halves resampling s.d. (20.12 -> 9.77 bp) but does not improve
-  accuracy against CAGE TSS.
-
 ## Version
 
-0.2.1 (2026-12). See `CHANGELOG.md` inside `01_summit-operator-mcp.zip`.
-
-## Citation
-
-See `CITATION.cff` inside `01_summit-operator-mcp.zip` (author/repository fields still to be filled
-for the manuscript).
+0.2.1 (2026-12). Change log: `CHANGELOG.md` inside `01_summit-operator-mcp.zip`.
